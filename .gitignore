@@ -1,0 +1,4 @@
+.fm_cache/
+__pycache__/
+*.pyc
+grid_results.csv
