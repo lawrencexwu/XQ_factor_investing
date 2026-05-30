@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 grid_results.csv
+venv/
+.venv/
+.env

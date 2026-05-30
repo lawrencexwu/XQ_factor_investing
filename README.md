@@ -3,6 +3,35 @@
 為既有三因子策略（**低 Beta + 小市值 + 低股價淨值比**）尋找最有效的
 **第四個學術因子**，並轉化為 XQ 全球贏家可用的 XScript 選股邏輯。
 
+## 🚀 在 VS Code 本機快速開始（Quickstart）
+
+需求：Python 3.10+、VS Code（裝 Python 擴充）。
+
+```bash
+# 1. 取得程式（clone 此分支）
+git clone <repo-url>
+cd XQ_factor_investing
+git checkout claude/xq-fourth-factor-selection-vXT5H
+
+# 2. 一鍵安裝（建立 venv、裝套件、跑離線自我測試）
+bash setup.sh
+
+# 3. VS Code：開啟資料夾 -> 右下角選 venv 直譯器 -> 按 F5
+#    - "Run: offline engine self-test"   不需網路，驗證引擎
+#    - "Run: grid research"              需要 FinMind 網路
+```
+
+不想用 `setup.sh` 也可手動：
+```bash
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python -m tests.test_evaluation                                   # 離線驗證
+python run_grid_research.py --start 2017-01-01 --end 2024-12-31   # 需 FinMind
+```
+
+> FinMind token 選填但建議：複製 `.env.example` 成 `.env` 填入 `FINMIND_TOKEN`。
+> 第四因子的**選擇結論**見 `FACTOR_SELECTION.md`（不需跑資料即可閱讀）。
+
 ## 結論（待回測驗證的假設）
 
 在你既有的三因子之上，**品質 / 獲利能力因子（Quality / Profitability）**
